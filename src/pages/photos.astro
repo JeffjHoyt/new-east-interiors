@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Photo from '../components/Photo.astro';
+import { site } from '../data/site';
+import { photos } from '../data/photos';
+
+// Show 6 placeholders until real photos are added to src/assets/photos.
+const items = photos.length > 0 ? photos : Array(6).fill(undefined);
+---
+
+<BaseLayout title="Photos" description={`Photos of remodeling projects completed by ${site.name}.`}>
+  <section class="px-6 pt-16 pb-24 md:px-10">
+    <h1 class="heading-wide text-center">Our Work</h1>
+    <p class="mx-auto mt-6 max-w-xl text-center text-sm leading-relaxed">
+      A look at some of the kitchens, baths and spaces we've remodeled.
+    </p>
+
+    <div class="mx-auto mt-14 grid max-w-6xl gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        items.map((photo) =>
+          photo ? (
+            <a href={photo.src.src} class="group block overflow-hidden">
+              <Photo
+                photo={photo}
+                sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                class="transition duration-500 group-hover:scale-105"
+              />
+            </a>
+          ) : (
+            <Photo />
+          ),
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>

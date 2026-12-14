@@ -1,0 +1,59 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ownerPhoto from '../assets/people/louisa-holden.jpg';
+import Photo from '../components/Photo.astro';
+import { site } from '../data/site';
+import { photos } from '../data/photos';
+
+const steps = [
+  ['Consultation', 'We visit your home, listen to your goals and take measurements.'],
+  ['Design and Estimate', 'You get a plan and a detailed written quote.'],
+  ['Build', 'Our crew does the work and keeps you updated along the way.'],
+  ['Walkthrough', 'We review everything together and make sure you are happy.'],
+];
+---
+
+<BaseLayout title="About" description={`Learn about ${site.name}, our team and how we work.`}>
+  <Photo photo={photos[0]} aspect="aspect-[4/3] md:aspect-[16/6]" eager />
+
+  <section class="px-6 py-20 md:px-10">
+    <div class="mx-auto max-w-2xl">
+      <h1 class="heading-wide text-center">Our Story</h1>
+      <figure class="mt-10 flex flex-col items-center">
+        <Image src={ownerPhoto} alt={`${site.owner}, owner of ${site.name}`} width={240} class="h-40 w-40 rounded-full object-cover" />
+        <figcaption class="mt-4 font-serif text-xl italic">{site.owner}, Owner</figcaption>
+      </figure>
+      <div class="mt-10 space-y-6 text-sm leading-relaxed">
+        <p>
+          {site.name} is owned and run by {site.owner}. Placeholder: tell the rest of the story here, such as how
+          the company started and how long it has been serving {site.serviceArea}.
+        </p>
+        <p>
+          Placeholder: describe what makes the company different, such as craftsmanship, communication, staying on
+          schedule, or the kinds of homes it specializes in. Add license and insurance details here too.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="px-6 pb-24 md:px-10">
+    <div class="mx-auto max-w-6xl">
+      <h2 class="heading-wide text-center">How We Work</h2>
+      <ol class="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          steps.map(([step, text], i) => (
+            <li class="text-center">
+              <p class="font-serif text-4xl italic">{i + 1}</p>
+              <p class="mt-3 text-xs font-semibold tracking-[0.15em] uppercase">{step}</p>
+              <p class="mt-3 text-sm leading-relaxed">{text}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="mt-16 text-center">
+        <a href={`mailto:${site.email}`} class="btn">Start a Project</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

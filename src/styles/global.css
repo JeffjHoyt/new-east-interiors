@@ -1,0 +1,30 @@
+@import '@fontsource-variable/montserrat';
+@import '@fontsource/cormorant-garamond/500-italic.css';
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Montserrat Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-serif: 'Cormorant Garamond', Georgia, ui-serif, serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-white font-sans text-black antialiased;
+  }
+}
+
+@layer components {
+  /* Widely spaced uppercase heading used in feature rows and page titles. */
+  .heading-wide {
+    @apply text-2xl leading-snug font-normal tracking-[0.15em] uppercase md:text-3xl;
+  }
+
+  /* Solid black button with italic serif label. */
+  .btn {
+    @apply inline-block bg-black px-12 py-4 font-serif text-lg text-white italic transition-colors hover:bg-neutral-700;
+  }
+}

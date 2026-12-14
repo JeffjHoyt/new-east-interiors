@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import FeatureRow from '../components/FeatureRow.astro';
+import { site, services, link } from '../data/site';
+import { photos } from '../data/photos';
+---
+
+<BaseLayout
+  title="Services"
+  description={`Kitchen, bathroom, basement and whole-home remodeling from ${site.name}.`}
+>
+  <section class="px-6 pt-16 pb-4 text-center md:px-10">
+    <h1 class="heading-wide">Services</h1>
+    <p class="mx-auto mt-6 max-w-xl text-sm leading-relaxed">
+      From a single room to a whole-home renovation, we handle the planning, permits and construction.
+    </p>
+  </section>
+
+  {
+    services.map((service, i) => (
+      <FeatureRow
+        id={service.id}
+        title={service.title}
+        text={service.summary}
+        href={link("/photos")}
+        cta="View Gallery"
+        photo={photos[i]}
+        reverse={i % 2 === 1}
+      >
+        <p class="mt-4 max-w-md text-sm leading-relaxed text-neutral-600">
+          Placeholder: describe what's included, typical timelines and examples of past projects.
+        </p>
+      </FeatureRow>
+    ))
+  }
+
+  <section class="px-6 pt-8 pb-24 text-center">
+    <a href={`mailto:${site.email}`} class="btn">Start a Project</a>
+  </section>
+</BaseLayout>

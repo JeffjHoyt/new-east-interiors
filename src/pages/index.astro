@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Slideshow from '../components/Slideshow.astro';
+import FeatureRow from '../components/FeatureRow.astro';
+import { site, services, link } from '../data/site';
+import { photos } from '../data/photos';
+---
+
+<BaseLayout>
+  <h1 class="sr-only">{site.name}: {site.tagline}</h1>
+
+  <Slideshow photos={photos.slice(0, 5)} />
+
+  <FeatureRow
+    title={site.tagline}
+    text={site.description}
+    href={link("/about")}
+    cta="Our Story"
+    photo={photos[5]}
+  />
+
+  {
+    services.map((service, i) => (
+      <FeatureRow
+        title={service.title}
+        text={service.summary}
+        href={link(`/services#${service.id}`)}
+        cta="Learn More"
+        photo={photos[6 + i]}
+        reverse={i % 2 === 0}
+      />
+    ))
+  }
+
+  <FeatureRow
+    title="See Our Work"
+    text="Browse photos of kitchens, bathrooms and spaces we've remodeled."
+    href={link("/photos")}
+    cta="View Gallery"
+    photo={photos[6 + services.length]}
+    reverse={services.length % 2 === 0}
+  />
+</BaseLayout>

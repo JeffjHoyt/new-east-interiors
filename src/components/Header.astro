@@ -1,0 +1,75 @@
+---
+import { site, nav, link } from '../data/site';
+
+const normalize = (p: string) => p.replace(/\/$/, '');
+const current = normalize(Astro.url.pathname);
+---
+
+<header class="sticky top-0 z-30 bg-white">
+  <div class="flex items-center justify-between px-6 py-6 md:px-10">
+    <a href={link("/")} class="text-sm font-semibold tracking-[0.3em] uppercase">{site.name}</a>
+
+    <nav aria-label="Main" class="hidden items-center gap-10 md:flex">
+      {
+        nav.map((item) => (
+          <a
+            href={link(item.href)}
+            aria-current={current === normalize(link(item.href)) ? 'page' : undefined}
+            class="text-xs font-semibold tracking-[0.15em] uppercase hover:opacity-60 aria-[current=page]:underline aria-[current=page]:underline-offset-8"
+          >
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <button
+      id="menu-open"
+      type="button"
+      aria-controls="mobile-menu"
+      aria-expanded="false"
+      class="flex h-6 w-10 flex-col justify-between py-1 md:hidden"
+    >
+      <span class="sr-only">Open menu</span>
+      <span class="block h-px w-full bg-black"></span>
+      <span class="block h-px w-full bg-black"></span>
+    </button>
+  </div>
+
+  <!-- Full-screen mobile menu -->
+  <div id="mobile-menu" class="fixed inset-0 z-40 hidden flex-col bg-white md:hidden" role="dialog" aria-modal="true" aria-label="Menu">
+    <div class="flex items-center justify-between px-6 py-6">
+      <a href={link("/")} class="text-sm font-semibold tracking-[0.3em] uppercase">{site.name}</a>
+      <button id="menu-close" type="button" class="text-3xl leading-none font-light" aria-label="Close menu">&times;</button>
+    </div>
+    <nav aria-label="Mobile" class="flex flex-1 flex-col items-center justify-center gap-6">
+      {
+        nav.map((item) => (
+          <a href={link(item.href)} class="text-3xl font-bold uppercase">
+            {item.label}
+          </a>
+        ))
+      }
+    </nav>
+  </div>
+</header>
+
+<script>
+  const menu = document.getElementById('mobile-menu')!;
+  const openBtn = document.getElementById('menu-open')!;
+  const closeBtn = document.getElementById('menu-close')!;
+
+  function setOpen(open: boolean) {
+    menu.classList.toggle('hidden', !open);
+    menu.classList.toggle('flex', open);
+    openBtn.setAttribute('aria-expanded', String(open));
+    document.body.style.overflow = open ? 'hidden' : '';
+    (open ? closeBtn : openBtn).focus();
+  }
+
+  openBtn.addEventListener('click', () => setOpen(true));
+  closeBtn.addEventListener('click', () => setOpen(false));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !menu.classList.contains('hidden')) setOpen(false);
+  });
+</script>

@@ -1,0 +1,38 @@
+---
+// Shows a real photo when one is given, otherwise a neutral gray placeholder
+// of the same shape, so layouts look right before photos are added.
+import { Image } from 'astro:assets';
+import type { Photo as PhotoData } from '../data/photos';
+
+interface Props {
+  photo?: PhotoData;
+  /** Tailwind aspect class, e.g. "aspect-[4/5]" */
+  aspect?: string;
+  sizes?: string;
+  class?: string;
+  eager?: boolean;
+}
+
+const { photo, aspect = 'aspect-[4/3]', sizes = '100vw', class: className = '', eager = false } = Astro.props;
+---
+
+{
+  photo ? (
+    <Image
+      src={photo.src}
+      alt={photo.alt}
+      widths={[480, 960, 1440, 1920]}
+      sizes={sizes}
+      loading={eager ? 'eager' : 'lazy'}
+      class:list={[aspect, 'w-full object-cover', className]}
+    />
+  ) : (
+    <div
+      class:list={[aspect, 'flex w-full items-center justify-center bg-neutral-200', className]}
+      role="img"
+      aria-label="Photo placeholder"
+    >
+      <span class="text-xs tracking-[0.2em] text-neutral-500 uppercase">Photo</span>
+    </div>
+  )
+}

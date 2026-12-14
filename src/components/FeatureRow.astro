@@ -1,0 +1,32 @@
+---
+// Large photo on one side, heading + short text + button on the other.
+// Set `reverse` to put the photo on the right; alternate it row to row.
+import Photo from './Photo.astro';
+import type { Photo as PhotoData } from '../data/photos';
+
+interface Props {
+  id?: string;
+  title: string;
+  text: string;
+  href?: string;
+  cta?: string;
+  photo?: PhotoData;
+  reverse?: boolean;
+}
+
+const { id, title, text, href, cta = 'Learn More', photo, reverse = false } = Astro.props;
+---
+
+<section id={id} class="scroll-mt-24 px-6 py-12 md:px-10 md:py-16">
+  <div class="mx-auto grid max-w-6xl items-center gap-10 md:grid-cols-2 md:gap-20">
+    <div class:list={[reverse && 'md:order-2']}>
+      <Photo photo={photo} aspect="aspect-[4/5]" sizes="(min-width: 768px) 50vw, 100vw" />
+    </div>
+    <div class:list={[reverse && 'md:order-1']}>
+      <h2 class="heading-wide">{title}</h2>
+      <p class="mt-6 max-w-md text-sm leading-relaxed">{text}</p>
+      <slot />
+      {href && <a href={href} class="btn mt-10">{cta}</a>}
+    </div>
+  </div>
+</section>

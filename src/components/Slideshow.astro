@@ -1,0 +1,68 @@
+---
+// Full-width photo slideshow with previous/next arrows.
+// Uses CSS scroll-snap, so it also works by swiping on phones.
+import Photo from './Photo.astro';
+import type { Photo as PhotoData } from '../data/photos';
+
+interface Props {
+  photos: PhotoData[];
+  /** How many placeholder slides to show when there are no photos yet. */
+  placeholders?: number;
+}
+
+const { photos, placeholders = 3 } = Astro.props;
+const slides: (PhotoData | undefined)[] = photos.length > 0 ? photos : Array(placeholders).fill(undefined);
+---
+
+<section class="slideshow relative" aria-roledescription="carousel" aria-label="Featured projects">
+  <div class="track flex snap-x snap-mandatory overflow-x-auto scroll-smooth [scrollbar-width:none]">
+    {
+      slides.map((photo, i) => (
+        <div class="w-full shrink-0 snap-start" aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}`}>
+          <Photo photo={photo} aspect="aspect-[4/3] md:aspect-[16/7]" eager={i === 0} />
+        </div>
+      ))
+    }
+  </div>
+
+  {
+    slides.length > 1 && (
+      <>
+        <button
+          type="button"
+          data-dir="-1"
+          aria-label="Previous slide"
+          class="absolute top-1/2 left-4 flex h-12 w-8 -translate-y-1/2 items-center justify-center bg-white/70 text-xl hover:bg-white"
+        >
+          &#8249;
+        </button>
+        <button
+          type="button"
+          data-dir="1"
+          aria-label="Next slide"
+          class="absolute top-1/2 right-4 flex h-12 w-8 -translate-y-1/2 items-center justify-center bg-white/70 text-xl hover:bg-white"
+        >
+          &#8250;
+        </button>
+      </>
+    )
+  }
+</section>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.slideshow').forEach((show) => {
+    const track = show.querySelector<HTMLElement>('.track')!;
+    show.querySelectorAll<HTMLButtonElement>('button[data-dir]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const dir = Number(btn.dataset.dir);
+        const width = track.clientWidth;
+        const atEnd = track.scrollLeft + width >= track.scrollWidth - 1;
+        const atStart = track.scrollLeft <= 0;
+        // Wrap around at either end.
+        if (dir > 0 && atEnd) track.scrollTo({ left: 0 });
+        else if (dir < 0 && atStart) track.scrollTo({ left: track.scrollWidth });
+        else track.scrollBy({ left: dir * width });
+      });
+    });
+  });
+</script>
