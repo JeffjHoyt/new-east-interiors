@@ -48,7 +48,7 @@ export const services = [
 
 /**
  * Builds an internal link that works when the site is served from a sub-path
- * (e.g. GitHub Pages at /new-east-interiors/). Always use this for links
+ * (set with `base` in astro.config.mjs). Always use this for links
  * between pages: link('/about'), link('/services#kitchens').
  */
 export function link(path: string): string {
