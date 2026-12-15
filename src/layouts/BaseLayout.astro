@@ -7,9 +7,13 @@ import { site, link } from '../data/site';
 interface Props {
   title?: string;
   description?: string;
+  /** Home page only: header floats over the hero photo. */
+  overlayHeader?: boolean;
+  /** Contact page only: footer skips the contact details shown on the page. */
+  hideFooterContact?: boolean;
 }
 
-const { title, description = site.description } = Astro.props;
+const { title, description = site.description, overlayHeader = false, hideFooterContact = false } = Astro.props;
 const pageTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
@@ -28,10 +32,10 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:type" content="website" />
   </head>
   <body class="flex min-h-screen flex-col">
-    <Header />
+    <Header overlay={overlayHeader} />
     <main class="flex-1">
       <slot />
     </main>
-    <Footer />
+    <Footer hideContact={hideFooterContact} />
   </body>
 </html>

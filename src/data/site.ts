@@ -4,15 +4,8 @@ export const site = {
   tagline: 'Thoughtful home remodeling, done right.',
   description:
     'New East Interiors remodels kitchens, bathrooms, basements and whole homes with careful craftsmanship and clear communication.',
-  owner: 'Louisa Holden',
   phone: '(302) 650-3125',
-  email: 'louisaholden3@gmail.com',
-  address: {
-    street: '351 SE Flamingo Avenue',
-    city: 'Stuart',
-    state: 'FL',
-    zip: '34996',
-  },
+  email: 'contact@neweastinteriors.com',
   serviceArea: 'Stuart, FL and surrounding areas',
 };
 
@@ -21,37 +14,21 @@ export const nav = [
   { href: '/about', label: 'About' },
   { href: '/services', label: 'Services' },
   { href: '/photos', label: 'Photos' },
-];
-
-export const services = [
-  {
-    id: 'kitchens',
-    title: 'Kitchen Remodeling',
-    summary: 'Layouts, cabinetry, countertops and lighting for a kitchen that works the way you cook.',
-  },
-  {
-    id: 'bathrooms',
-    title: 'Bathroom Remodeling',
-    summary: 'Tile, showers, vanities and fixtures, from quick refreshes to full gut renovations.',
-  },
-  {
-    id: 'basements',
-    title: 'Basement Finishing',
-    summary: 'Turn unused space into a family room, guest suite, office or home gym.',
-  },
-  {
-    id: 'whole-home',
-    title: 'Whole-Home Renovation',
-    summary: 'Open up floor plans and update multiple rooms under one plan and one schedule.',
-  },
+  { href: '/contact', label: 'Contact' },
 ];
 
 /**
  * Builds an internal link that works when the site is served from a sub-path
  * (set with `base` in astro.config.mjs). Always use this for links
- * between pages: link('/about'), link('/services#kitchens').
+ * between pages: link('/about'), link('/services#interior-design').
  */
 export function link(path: string): string {
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   return `${base}${path}`;
 }
+
+/** Subject line filled in whenever someone clicks an email link on the site. */
+export const emailSubject = 'General inquiry for New East Interiors';
+
+/** Email link with the subject already filled in. Use this for every email link. */
+export const mailto = `mailto:${site.email}?subject=${encodeURIComponent(emailSubject)}`;

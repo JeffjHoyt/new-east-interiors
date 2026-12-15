@@ -1,43 +1,147 @@
 ---
+// Home page. Styled differently from the rest of the site: full-width photo
+// sections, Raleway headings, light DM Sans text and rounded outline buttons.
+import '@fontsource-variable/raleway';
+import '@fontsource-variable/dm-sans';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Slideshow from '../components/Slideshow.astro';
-import FeatureRow from '../components/FeatureRow.astro';
-import { site, services, link } from '../data/site';
+import Photo from '../components/Photo.astro';
+import PhotoSection from '../components/home/PhotoSection.astro';
+import { site, link } from '../data/site';
 import { photos } from '../data/photos';
+import { projects } from '../data/projects';
+
+// The four core services shown on the home page (24×24 line icons, stroke = currentColor).
+const coreServices = [
+  {
+    title: 'Interior Design',
+    icon: 'M4 18v-5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5M4 18h16M6 11V8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v3M6 18v2M18 18v2',
+  },
+  {
+    title: 'Residential Renovations',
+    icon: 'M3 12 12 4l9 8M5 10v10h5v-6h4v6h5V10',
+  },
+  {
+    title: 'Kitchen & Bath Design',
+    icon: 'M7 21V9a4 4 0 0 1 8 0M15 9h3M4 21h16M11 13v.01M11 16v.01',
+  },
+  {
+    title: 'Custom Window Treatments',
+    icon: 'M3 4h18M5 4v16h14V4M5 4c0 6 3 8 5 9M19 4c0 6-3 8-5 9M3 20h18',
+  },
+];
+
+// Featured projects come from src/data/projects.ts (cover = first photo in each project folder).
+const selectedWork = projects.slice(0, 3);
+
+const heading = 'font-raleway font-medium leading-tight';
+const body = 'space-y-5 text-[17px] leading-relaxed font-light';
 ---
 
-<BaseLayout>
-  <h1 class="sr-only">{site.name}: {site.tagline}</h1>
+<BaseLayout overlayHeader>
+  <!-- 1. Introduction -->
+  <PhotoSection photo={photos[5]} align="center" height="min-h-screen" overlay="bg-black/50" eager fixedBackground>
+    <h1 class="font-raleway text-4xl leading-tight font-normal md:text-6xl">
+      Residential Interior Design &amp; Renovations
+    </h1>
+    <p class="mx-auto mt-8 max-w-2xl text-[17px] leading-relaxed font-light md:text-lg">
+      {site.name} is a residential interior design studio based in Stuart, Florida, specializing in interior design,
+      residential renovations, kitchen and bath design, and custom window treatments. With an appreciation for
+      architecture and craftsmanship, we create thoughtful, distinctive spaces that reflect the individuality of each
+      client and property.
+    </p>
+    <a href={link('/contact')} class="pill pill-light mt-10">Inquire</a>
+  </PhotoSection>
 
-  <Slideshow photos={photos.slice(0, 5)} />
+  <!-- 2. Our Approach -->
+  <section class="grid md:grid-cols-2">
+    <div class="flex items-center px-6 py-20 md:px-16 lg:px-24">
+      <div class="max-w-xl font-dm">
+        <h2 class:list={[heading, 'text-3xl md:text-4xl']}>Our Approach</h2>
+        <div class:list={[body, 'mt-8']}>
+          <p>
+            Our approach combines creative vision with technical expertise and a practical understanding of
+            residential renovation. We consider the relationship between architecture, materials, and everyday living,
+            balancing aesthetic considerations with functionality and longevity.
+          </p>
+          <p>
+            Each project is approached individually, with an emphasis on thoughtful planning, attention to detail, and
+            cohesive design.
+          </p>
+        </div>
+        <a href={link('/about')} class="pill pill-sage mt-10">About Us</a>
+      </div>
+    </div>
+    <Photo
+      photo={photos[3]}
+      aspect="aspect-[4/3] md:aspect-auto"
+      class="h-full min-h-[60vh]"
+      sizes="(min-width: 768px) 50vw, 100vw"
+    />
+  </section>
 
-  <FeatureRow
-    title={site.tagline}
-    text={site.description}
-    href={link("/about")}
-    cta="Our Story"
-    photo={photos[5]}
-  />
+  <!-- 3. Services -->
+  <PhotoSection photo={photos[4]} align="center" height="min-h-[70vh]" overlay="bg-black/60" fixedBackground>
+    <h2 class:list={[heading, 'text-3xl md:text-4xl']}>Our Services</h2>
+    <ul class="mx-auto mt-12 grid max-w-4xl gap-10 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        coreServices.map((service) => (
+          <li class="flex flex-col items-center">
+            <svg
+              viewBox="0 0 24 24"
+              class="h-9 w-9"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.25"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d={service.icon} />
+            </svg>
+            <span class="mt-4 font-raleway text-lg">{service.title}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <a href={link('/services')} class="pill pill-light mt-12">View Services</a>
+  </PhotoSection>
 
-  {
-    services.map((service, i) => (
-      <FeatureRow
-        title={service.title}
-        text={service.summary}
-        href={link(`/services#${service.id}`)}
-        cta="Learn More"
-        photo={photos[6 + i]}
-        reverse={i % 2 === 0}
-      />
-    ))
-  }
+  <!-- 4. Selected Work -->
+  <section class="px-6 py-24 font-dm md:px-12">
+    <div class="mx-auto max-w-7xl text-center">
+      <h2 class:list={[heading, 'text-3xl md:text-4xl']}>Selected Work</h2>
+      <div class="mt-12 grid gap-6 md:grid-cols-3">
+        {
+          selectedWork.map((project) => (
+            <a href={link(`/photos/${project.slug}`)} class="group block">
+              <div class="overflow-hidden">
+                <Photo
+                  photo={project.photos[0]}
+                  aspect="aspect-[4/5]"
+                  sizes="(min-width: 768px) 33vw, 100vw"
+                  class="transition duration-500 group-hover:scale-105"
+                />
+              </div>
+              <p class="mt-5 font-raleway text-xl font-medium">{project.title}</p>
+              <p class="mt-1 text-sm font-light">
+                {project.location} | {project.service}
+                {project.status && ` — ${project.status}`}
+              </p>
+            </a>
+          ))
+        }
+      </div>
+      <a href={link('/photos')} class="pill pill-sage mt-12">View Portfolio</a>
+    </div>
+  </section>
 
-  <FeatureRow
-    title="See Our Work"
-    text="Browse photos of kitchens, bathrooms and spaces we've remodeled."
-    href={link("/photos")}
-    cta="View Gallery"
-    photo={photos[6 + services.length]}
-    reverse={services.length % 2 === 0}
-  />
+  <!-- 5. Contact -->
+  <PhotoSection photo={photos[9]} align="center" height="min-h-[70vh]" overlay="bg-black/55" fixedBackground>
+    <h2 class:list={[heading, 'text-3xl md:text-4xl']}>Contact</h2>
+    <p class="mx-auto mt-8 max-w-2xl text-[17px] leading-relaxed font-light md:text-lg">
+      Whether you're planning a renovation, reimagining your interiors, or exploring custom window treatments, we
+      welcome the opportunity to discuss your project.
+    </p>
+    <a href={link('/contact')} class="pill pill-light mt-10">Inquire</a>
+  </PhotoSection>
 </BaseLayout>

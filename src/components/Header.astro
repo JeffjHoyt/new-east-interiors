@@ -1,25 +1,52 @@
 ---
 import { site, nav, link } from '../data/site';
 
+interface Props {
+  /** Home page style: floats over the hero photo in white, darkens once you scroll. */
+  overlay?: boolean;
+}
+
+const { overlay = false } = Astro.props;
 const normalize = (p: string) => p.replace(/\/$/, '');
 const current = normalize(Astro.url.pathname);
 ---
 
-<header class="sticky top-0 z-30 bg-white">
+<header
+  id="site-header"
+  data-overlay={overlay ? '' : undefined}
+  class:list={[
+    'top-0 z-30',
+    overlay
+      ? 'fixed inset-x-0 font-dm text-white transition-colors duration-300 data-scrolled:bg-black/75 data-scrolled:backdrop-blur'
+      : 'sticky bg-white',
+  ]}
+>
   <div class="flex items-center justify-between px-6 py-6 md:px-10">
     <a href={link("/")} class="text-sm font-semibold tracking-[0.3em] uppercase">{site.name}</a>
 
     <nav aria-label="Main" class="hidden items-center gap-10 md:flex">
       {
-        nav.map((item) => (
-          <a
-            href={link(item.href)}
-            aria-current={current === normalize(link(item.href)) ? 'page' : undefined}
-            class="text-xs font-semibold tracking-[0.15em] uppercase hover:opacity-60 aria-[current=page]:underline aria-[current=page]:underline-offset-8"
-          >
-            {item.label}
-          </a>
-        ))
+        overlay
+          ? nav.map((item) =>
+              item.href === '/contact' ? (
+                <a href={link(item.href)} class="pill pill-light">
+                  {item.label}
+                </a>
+              ) : (
+                <a href={link(item.href)} class="text-[15px] font-light hover:opacity-70">
+                  {item.label}
+                </a>
+              ),
+            )
+          : nav.map((item) => (
+              <a
+                href={link(item.href)}
+                aria-current={current === normalize(link(item.href)) ? 'page' : undefined}
+                class="text-xs font-semibold tracking-[0.15em] uppercase hover:opacity-60 aria-[current=page]:underline aria-[current=page]:underline-offset-8"
+              >
+                {item.label}
+              </a>
+            ))
       }
     </nav>
 
@@ -31,13 +58,13 @@ const current = normalize(Astro.url.pathname);
       class="flex h-6 w-10 flex-col justify-between py-1 md:hidden"
     >
       <span class="sr-only">Open menu</span>
-      <span class="block h-px w-full bg-black"></span>
-      <span class="block h-px w-full bg-black"></span>
+      <span class="block h-px w-full bg-current"></span>
+      <span class="block h-px w-full bg-current"></span>
     </button>
   </div>
 
   <!-- Full-screen mobile menu -->
-  <div id="mobile-menu" class="fixed inset-0 z-40 hidden flex-col bg-white md:hidden" role="dialog" aria-modal="true" aria-label="Menu">
+  <div id="mobile-menu" class="fixed inset-0 z-40 hidden flex-col bg-white font-sans text-black md:hidden" role="dialog" aria-modal="true" aria-label="Menu">
     <div class="flex items-center justify-between px-6 py-6">
       <a href={link("/")} class="text-sm font-semibold tracking-[0.3em] uppercase">{site.name}</a>
       <button id="menu-close" type="button" class="text-3xl leading-none font-light" aria-label="Close menu">&times;</button>
@@ -72,4 +99,12 @@ const current = normalize(Astro.url.pathname);
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && !menu.classList.contains('hidden')) setOpen(false);
   });
+
+  // Overlay header (home page): add a dark background once the page scrolls.
+  const header = document.getElementById('site-header')!;
+  if (header.hasAttribute('data-overlay')) {
+    const update = () => header.toggleAttribute('data-scrolled', window.scrollY > 40);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+  }
 </script>

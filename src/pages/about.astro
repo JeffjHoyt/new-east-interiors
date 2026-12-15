@@ -1,59 +1,136 @@
 ---
-import { Image } from 'astro:assets';
+// About page, styled like the home page: floating header, full-width photos
+// that stay still on desktop as you scroll, Raleway headings and DM Sans text.
+import '@fontsource-variable/raleway';
+import '@fontsource-variable/dm-sans';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ownerPhoto from '../assets/people/louisa-holden.jpg';
 import Photo from '../components/Photo.astro';
-import { site } from '../data/site';
+import PhotoSection from '../components/home/PhotoSection.astro';
+import { site, link } from '../data/site';
 import { photos } from '../data/photos';
 
 const steps = [
-  ['Consultation', 'We visit your home, listen to your goals and take measurements.'],
-  ['Design and Estimate', 'You get a plan and a detailed written quote.'],
-  ['Build', 'Our crew does the work and keeps you updated along the way.'],
-  ['Walkthrough', 'We review everything together and make sure you are happy.'],
+  ['Discovery', "We establish the project's objectives, aesthetic direction, functional requirements, budget, and scope of work."],
+  [
+    'Concept & Design',
+    'We develop a cohesive design direction through space planning, material exploration, furnishings, and architectural considerations.',
+  ],
+  [
+    'Design Development',
+    'We refine selections, prepare relevant drawings and specifications, and coordinate with vendors, contractors, and trades as required.',
+  ],
+  [
+    'Implementation',
+    'We oversee the design-related aspects of procurement, fabrication, and installation, ensuring the details align with the overall design intent.',
+  ],
 ];
+
+const heading = 'font-raleway font-medium leading-tight';
+const eyebrow = 'font-dm text-sm font-bold tracking-[0.15em] uppercase';
+const body = 'space-y-5 text-[17px] leading-relaxed font-light';
 ---
 
-<BaseLayout title="About" description={`Learn about ${site.name}, our team and how we work.`}>
-  <Photo photo={photos[0]} aspect="aspect-[4/3] md:aspect-[16/6]" eager />
+<BaseLayout
+  title="About"
+  description={`${site.name} is an independent interior design studio based in Stuart, Florida.`}
+  overlayHeader
+>
+  <!-- Opening photo -->
+  <PhotoSection photo={photos[3]} align="center" height="min-h-[75vh]" overlay="bg-black/50" eager fixedBackground>
+    <h1 class="font-raleway text-5xl font-normal md:text-7xl">About</h1>
+    <p class="mt-4 font-raleway text-xl font-light md:text-2xl"><span class="block md:inline">Interior Design Studio</span><span class="hidden md:inline">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="block md:inline">Stuart, Florida</span></p>
+  </PhotoSection>
 
-  <section class="px-6 py-20 md:px-10">
-    <div class="mx-auto max-w-2xl">
-      <h1 class="heading-wide text-center">Our Story</h1>
-      <figure class="mt-10 flex flex-col items-center">
-        <Image src={ownerPhoto} alt={`${site.owner}, owner of ${site.name}`} width={240} class="h-40 w-40 rounded-full object-cover" />
-        <figcaption class="mt-4 font-serif text-xl italic">{site.owner}, Owner</figcaption>
-      </figure>
-      <div class="mt-10 space-y-6 text-sm leading-relaxed">
-        <p>
-          {site.name} is owned and run by {site.owner}. Placeholder: tell the rest of the story here, such as how
-          the company started and how long it has been serving {site.serviceArea}.
-        </p>
-        <p>
-          Placeholder: describe what makes the company different, such as craftsmanship, communication, staying on
-          schedule, or the kinds of homes it specializes in. Add license and insurance details here too.
-        </p>
+  <!-- The studio: framed photo left, text right -->
+  <section class="px-6 py-24 font-dm md:px-12">
+    <div class="mx-auto grid max-w-6xl items-center gap-14 md:grid-cols-2 md:gap-20">
+      <Photo photo={photos[1]} aspect="aspect-[4/5]" class="shadow-2xl" sizes="(min-width: 768px) 50vw, 100vw" />
+      <div>
+        <p class:list={[eyebrow, 'text-sage']}>The Studio</p>
+        <h2 class:list={[heading, 'mt-4 text-3xl md:text-4xl']}>Residential Interior Design &amp; Renovations</h2>
+        <div class:list={[body, 'mt-8']}>
+          <p>
+            {site.name} is an independent interior design studio based in Stuart, Florida, specializing in residential
+            interiors, kitchen and bath design, custom window treatments, and residential renovations.
+          </p>
+          <p>
+            The studio combines creative design with technical expertise, emphasizing architectural character,
+            functionality, and thoughtful material selections.
+          </p>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="px-6 pb-24 md:px-10">
-    <div class="mx-auto max-w-6xl">
-      <h2 class="heading-wide text-center">How We Work</h2>
-      <ol class="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-        {
-          steps.map(([step, text], i) => (
-            <li class="text-center">
-              <p class="font-serif text-4xl italic">{i + 1}</p>
-              <p class="mt-3 text-xs font-semibold tracking-[0.15em] uppercase">{step}</p>
-              <p class="mt-3 text-sm leading-relaxed">{text}</p>
-            </li>
-          ))
-        }
-      </ol>
-      <div class="mt-16 text-center">
-        <a href={`mailto:${site.email}`} class="btn">Start a Project</a>
+  <!-- Photo band -->
+  <PhotoSection photo={photos[10]} height="min-h-[55vh]" overlay="bg-black/10" fixedBackground />
+
+  <!-- Founder: text left, framed photo right -->
+  <section class="px-6 py-24 font-dm md:px-12">
+    <div class="mx-auto grid max-w-6xl items-start gap-14 md:grid-cols-5 md:gap-20">
+      <div class="md:col-span-3">
+        <p class:list={[eyebrow, 'text-sage']}>Founder</p>
+        <h2 class:list={[heading, 'mt-4 text-3xl md:text-4xl']}>Louisa Holden</h2>
+        <p class="mt-3 font-dm text-sm font-medium tracking-[0.12em] uppercase">Founder &amp; Principal Designer</p>
+        <div class:list={[body, 'mt-8']}>
+          <p>
+            Originally from Wilmington, Delaware, Louisa spent several years in New York City, where she earned her
+            Bachelor of Fine Arts in Interior Design from the New York School of Interior Design.
+          </p>
+          <p>
+            Her professional background spans interior design, classical architecture, real estate, and residential
+            development, providing a multidisciplinary perspective on the built environment.
+          </p>
+          <p>
+            Since relocating to South Florida, Louisa has focused on residential design and renovation, combining her
+            formal design education with hands-on experience in property investment, construction planning, and project
+            coordination.
+          </p>
+          <p>
+            With an appreciation for design history, craftsmanship, and the relationship between old and new, her
+            approach balances creative expression with practical considerations. She believes successful interiors
+            should feel distinctive, functional, and authentic to both the architecture and the people who inhabit them.
+          </p>
+        </div>
       </div>
+      <Photo
+        photo={photos[8]}
+        aspect="aspect-[3/4]"
+        class="shadow-2xl md:sticky md:top-32 md:col-span-2"
+        sizes="(min-width: 768px) 40vw, 100vw"
+      />
+    </div>
+  </section>
+
+  <!-- How We Work over a photo -->
+  <PhotoSection photo={photos[4]} align="center" height="min-h-screen" overlay="bg-black/60" fixedBackground wide>
+    <h2 class:list={[heading, 'text-3xl md:text-4xl']}>How We Work</h2>
+    <p class="mx-auto mt-6 max-w-2xl text-[17px] leading-relaxed font-light">
+      Every project begins with an understanding of the client, the property, and the vision for the space. Our process
+      is collaborative and tailored to the scale, scope, and individual requirements of each project.
+    </p>
+    <ol class="mt-14 grid gap-10 text-left sm:grid-cols-2 sm:gap-8 md:grid-cols-4 lg:gap-12">
+      {
+        steps.map(([step, text], i) => (
+          <li class="border-t border-white/40 pt-5">
+            <p class="font-raleway text-3xl font-light">{String(i + 1).padStart(2, '0')}</p>
+            <p class:list={[eyebrow, 'mt-3']}>{step}</p>
+            <p class="mt-3 text-[16px] leading-relaxed font-light">{text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </PhotoSection>
+
+  <!-- Closing call to action -->
+  <section class="px-6 py-24 text-center font-dm md:px-12">
+    <div class="mx-auto max-w-2xl">
+      <h2 class:list={[heading, 'text-3xl md:text-4xl']}>Let’s Discuss Your Project</h2>
+      <p class:list={[body, 'mt-6']}>
+        Whether you're planning a renovation, reimagining your interiors, or exploring custom window treatments, we
+        welcome the opportunity to discuss your project.
+      </p>
+      <a href={link('/contact')} class="pill pill-sage mt-10">Inquire</a>
     </div>
   </section>
 </BaseLayout>

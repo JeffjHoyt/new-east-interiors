@@ -1,36 +1,69 @@
 ---
+// Photos page: the list of projects, each linking to its own page.
+// Styled like studio818's portfolio, matching the home, About and Services pages.
+import '@fontsource-variable/raleway';
+import '@fontsource-variable/dm-sans';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Photo from '../components/Photo.astro';
-import { site } from '../data/site';
+import PhotoSection from '../components/home/PhotoSection.astro';
+import { site, link } from '../data/site';
+import { projects, projectLine } from '../data/projects';
 import { photos } from '../data/photos';
 
-// Show 6 placeholders until real photos are added to src/assets/photos.
-const items = photos.length > 0 ? photos : Array(6).fill(undefined);
+const heading = 'font-raleway font-medium leading-tight';
 ---
 
-<BaseLayout title="Photos" description={`Photos of remodeling projects completed by ${site.name}.`}>
-  <section class="px-6 pt-16 pb-24 md:px-10">
-    <h1 class="heading-wide text-center">Our Work</h1>
-    <p class="mx-auto mt-6 max-w-xl text-center text-sm leading-relaxed">
-      A look at some of the kitchens, baths and spaces we've remodeled.
-    </p>
+<BaseLayout title="Our Work" description={`Selected residential interior design and renovation projects by ${site.name}.`} overlayHeader>
+  <!-- Opening photo -->
+  <PhotoSection photo={photos[5]} align="center" height="min-h-[75vh]" overlay="bg-black/50" eager fixedBackground>
+    <h1 class="font-raleway text-5xl font-normal md:text-7xl">Our Work</h1>
+    <p class="mt-4 font-raleway text-xl font-light md:text-2xl">Selected Projects</p>
+  </PhotoSection>
 
-    <div class="mx-auto mt-14 grid max-w-6xl gap-6 sm:grid-cols-2 lg:grid-cols-3">
+  <!-- Projects: framed photo and text, alternating sides -->
+  <section class="px-6 py-24 font-dm md:px-12">
+    <div class="mx-auto max-w-6xl space-y-24 md:space-y-32">
       {
-        items.map((photo) =>
-          photo ? (
-            <a href={photo.src.src} class="group block overflow-hidden">
+        projects.map((project, i) => (
+          <article class="grid items-center gap-10 md:grid-cols-2 md:gap-20">
+            <a
+              href={link(`/photos/${project.slug}`)}
+              class:list={['group block overflow-hidden shadow-2xl', i % 2 === 1 && 'md:order-2']}
+              aria-label={`View ${project.title}`}
+            >
               <Photo
-                photo={photo}
-                sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                class="transition duration-500 group-hover:scale-105"
+                photo={project.photos[0]}
+                aspect="aspect-[4/3]"
+                sizes="(min-width: 768px) 50vw, 100vw"
+                class="transition duration-700 group-hover:scale-105"
               />
             </a>
-          ) : (
-            <Photo />
-          ),
-        )
+            <div>
+              {project.status && (
+                <p class="font-dm text-sm font-bold tracking-[0.15em] text-sage uppercase">{project.status}</p>
+              )}
+              <h2 class:list={[heading, 'mt-3 text-3xl md:text-4xl']}>{project.title}</h2>
+              <p class="mt-3 text-sm font-medium tracking-[0.12em] uppercase">
+                {project.location} &nbsp;|&nbsp; {project.service}
+              </p>
+              <div class="mt-6 space-y-5 text-[17px] leading-relaxed font-light">
+                {project.description.map((p) => <p>{p}</p>)}
+              </div>
+              <a href={link(`/photos/${project.slug}`)} class="pill pill-sage mt-8">View Project</a>
+            </div>
+          </article>
+        ))
       }
     </div>
   </section>
+
+  <!-- Closing call to action over a photo -->
+  <PhotoSection photo={photos[9]} align="center" height="min-h-[70vh]" overlay="bg-black/55" fixedBackground>
+    <h2 class:list={[heading, 'text-3xl md:text-4xl']}>Let’s Discuss Your Project</h2>
+    <p class="mx-auto mt-6 max-w-xl text-[17px] leading-relaxed font-light">
+      Whether you're planning a renovation, reimagining your interiors, or exploring custom window treatments, we
+      welcome the opportunity to discuss your project.
+    </p>
+    <a href={link('/contact')} class="pill pill-light mt-10">Inquire</a>
+  </PhotoSection>
 </BaseLayout>

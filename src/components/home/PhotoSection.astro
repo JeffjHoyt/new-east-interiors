@@ -1,0 +1,47 @@
+---
+// Full-width photo with a dark overlay and white text on top.
+// `align` places the text on the left, right or center.
+import Photo from '../Photo.astro';
+import type { Photo as PhotoData } from '../../data/photos';
+
+interface Props {
+  photo?: PhotoData;
+  align?: 'left' | 'right' | 'center';
+  /** Tailwind min-height class */
+  height?: string;
+  /** Overlay darkness, e.g. "bg-black/50" */
+  overlay?: string;
+  eager?: boolean;
+  /** Desktop only: the photo stays still while the section scrolls over it. */
+  fixedBackground?: boolean;
+  /** Let the content use the full page width instead of a narrow column. */
+  wide?: boolean;
+}
+
+const {
+  photo,
+  align = 'left',
+  height = 'min-h-[85vh]',
+  overlay = 'bg-black/50',
+  eager = false,
+  fixedBackground = false,
+  wide = false,
+} = Astro.props;
+
+const placement = {
+  left: 'md:mr-auto md:text-left',
+  right: 'md:ml-auto md:text-left',
+  center: 'mx-auto text-center',
+}[align];
+---
+
+<section class:list={['relative isolate flex items-center overflow-hidden', height, fixedBackground && 'fixed-bg']}>
+  <Photo photo={photo} aspect="" class="photo-bg absolute inset-0 -z-10 h-full" eager={eager} />
+  <div class:list={['absolute inset-0 -z-10', overlay]}></div>
+
+  <div class="mx-auto w-full max-w-7xl px-6 py-24 md:px-12">
+    <div class:list={['font-dm text-white', placement, wide ? 'max-w-none' : align === 'center' ? 'max-w-3xl' : 'max-w-xl']}>
+      <slot />
+    </div>
+  </div>
+</section>

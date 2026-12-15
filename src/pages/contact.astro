@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site, mailto } from '../data/site';
+
+const tel = `tel:${site.phone.replace(/[^\d+]/g, '')}`;
+---
+
+<BaseLayout title="Contact Us" hideFooterContact description={`Contact ${site.name}, serving ${site.serviceArea}, about your project.`}>
+  <section class="px-6 pt-16 pb-12 text-center md:px-10">
+    <h1 class="heading-wide">Contact Us</h1>
+    <p class="mx-auto mt-6 max-w-xl text-sm leading-relaxed">
+      Thinking about a remodel? Call or email us to talk through your project and set up a free in-home consultation.
+    </p>
+  </section>
+
+  <section class="px-6 pb-24 md:px-10">
+    <div class="mx-auto grid max-w-5xl gap-12 text-center md:grid-cols-3">
+      <div>
+        <h2 class="text-xs font-semibold tracking-[0.15em] uppercase">Phone</h2>
+        <a href={tel} class="mt-2 block text-lg hover:opacity-60">{site.phone}</a>
+      </div>
+
+      <div>
+        <h2 class="text-xs font-semibold tracking-[0.15em] uppercase">Email</h2>
+        <a href={mailto} class="mt-2 block text-lg break-all underline underline-offset-4 hover:opacity-60">
+          {site.email}
+        </a>
+      </div>
+
+      <div>
+        <h2 class="text-xs font-semibold tracking-[0.15em] uppercase">Service Area</h2>
+        <p class="mt-2 text-lg">Serving {site.serviceArea}</p>
+      </div>
+    </div>
+
+    <div class="mt-16 flex flex-wrap justify-center gap-4">
+      <a href={mailto} class="btn">Start a Project</a>
+      <a
+        href={tel}
+        class="inline-block border border-black px-12 py-4 font-serif text-lg italic transition-colors hover:bg-black hover:text-white md:hidden"
+      >
+        Call Now
+      </a>
+    </div>
+  </section>
+</BaseLayout>

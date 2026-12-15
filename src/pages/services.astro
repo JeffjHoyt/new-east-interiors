@@ -1,40 +1,175 @@
 ---
+// Services page, styled like the home and About pages: floating header,
+// full-width photos that stay still on desktop, and a list of services
+// that open and close like dropdowns.
+import '@fontsource-variable/raleway';
+import '@fontsource-variable/dm-sans';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import FeatureRow from '../components/FeatureRow.astro';
-import { site, services, link } from '../data/site';
+import Photo from '../components/Photo.astro';
+import PhotoSection from '../components/home/PhotoSection.astro';
+import { site, link } from '../data/site';
 import { photos } from '../data/photos';
+
+const services = [
+  {
+    id: 'interior-design',
+    title: 'Interior Design',
+    summary: 'A considered approach to residential interiors, balancing aesthetics, functionality, and individuality.',
+    items: [
+      'Concept development and design direction',
+      'Space planning and furniture layouts',
+      'Furniture, lighting, and custom furnishings',
+      'Materials, finishes, and textiles',
+      'Sourcing, procurement, and installation coordination',
+    ],
+  },
+  {
+    id: 'residential-renovations',
+    title: 'Residential Renovations',
+    summary:
+      'Design solutions that reimagine existing spaces while respecting architectural character, improving functionality, and enhancing long-term value.',
+    items: [
+      'Floor plan development and reconfiguration',
+      'Interior architectural detailing',
+      'Material and finish specifications',
+      'Design drawings and 3D renderings',
+      'Contractor and trade collaboration',
+    ],
+  },
+  {
+    id: 'kitchen-bath-design',
+    title: 'Kitchen & Bath Design',
+    summary:
+      'Thoughtfully designed kitchens and bathrooms with an emphasis on functionality, craftsmanship, and materiality.',
+    items: [
+      'Space planning and layouts',
+      'Cabinetry and custom millwork',
+      'Countertop, tile, and finish selections',
+      'Plumbing, lighting, and appliance specifications',
+      'Interior elevations and 3D renderings',
+    ],
+  },
+  {
+    id: 'custom-window-treatments',
+    title: 'Custom Window Treatments',
+    summary:
+      'Tailored window treatments that complement the architecture of a space while addressing light, privacy, and functionality.',
+    items: [
+      'Custom drapery',
+      'Roman, roller, and woven wood shades',
+      'Motorized window treatments',
+      'Fabric, trim, and hardware selections',
+      'Measuring, fabrication, and installation coordination',
+    ],
+  },
+];
+
+const heading = 'font-raleway font-medium leading-tight';
+const eyebrow = 'font-dm text-sm font-bold tracking-[0.15em] uppercase';
+const body = 'space-y-5 text-[17px] leading-relaxed font-light';
 ---
 
 <BaseLayout
   title="Services"
-  description={`Kitchen, bathroom, basement and whole-home remodeling from ${site.name}.`}
+  description={`Interior design, residential renovations, kitchen and bath design, and custom window treatments from ${site.name}.`}
+  overlayHeader
 >
-  <section class="px-6 pt-16 pb-4 text-center md:px-10">
-    <h1 class="heading-wide">Services</h1>
-    <p class="mx-auto mt-6 max-w-xl text-sm leading-relaxed">
-      From a single room to a whole-home renovation, we handle the planning, permits and construction.
+  <!-- Opening photo -->
+  <PhotoSection photo={photos[2]} align="center" height="min-h-[75vh]" overlay="bg-black/50" eager fixedBackground>
+    <h1 class="font-raleway text-5xl font-normal md:text-7xl">Services</h1>
+    <p class="mt-4 font-raleway text-xl font-light md:text-2xl">Residential Interior Design &amp; Renovations</p>
+  </PhotoSection>
+
+  <!-- Intro: text left, framed photo right -->
+  <section class="px-6 py-24 font-dm md:px-12">
+    <div class="mx-auto grid max-w-6xl items-center gap-14 md:grid-cols-2 md:gap-20">
+      <div>
+        <p class:list={[eyebrow, 'text-sage']}>What We Offer</p>
+        <h2 class:list={[heading, 'mt-4 text-3xl md:text-4xl']}>Tailored to Each Project</h2>
+        <div class:list={[body, 'mt-8']}>
+          <p>
+            {site.name} offers a range of residential design services, combining creative vision with technical
+            expertise. From comprehensive interiors and renovations to specialized kitchen, bath, and window treatment
+            design, our services are tailored to the individual needs of each project.
+          </p>
+        </div>
+      </div>
+      <Photo photo={photos[6]} aspect="aspect-[4/5]" class="shadow-2xl" sizes="(min-width: 768px) 50vw, 100vw" />
+    </div>
+  </section>
+
+  <!-- Service dropdowns -->
+  <section class="px-6 pb-24 font-dm md:px-12">
+    <div class="mx-auto max-w-6xl border-t border-neutral-300">
+      {
+        services.map((service) => (
+          <details id={service.id} class="service group scroll-mt-28 border-b border-neutral-300">
+            <summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-7 md:py-9">
+              <span class:list={[heading, 'text-lg md:text-xl']}>{service.title}</span>
+              <span class="relative h-5 w-5 shrink-0" aria-hidden="true">
+                <span class="absolute top-1/2 left-0 h-px w-5 bg-current" />
+                <span class="absolute top-0 left-1/2 h-5 w-px bg-current transition-transform duration-300 group-open:rotate-90" />
+              </span>
+            </summary>
+            <div class="grid gap-8 pb-10 md:grid-cols-2 md:gap-20">
+              <p class="text-[17px] leading-relaxed font-light">{service.summary}</p>
+              <ul class="space-y-3 text-[16px] font-light">
+                {service.items.map((item) => (
+                  <li class="flex gap-4">
+                    <span class="mt-[0.7em] h-px w-4 shrink-0 bg-sage" aria-hidden="true" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Closing call to action over a photo -->
+  <PhotoSection photo={photos[9]} align="center" height="min-h-[70vh]" overlay="bg-black/55" fixedBackground>
+    <h2 class:list={[heading, 'text-3xl md:text-4xl']}>Let’s Discuss Your Project</h2>
+    <p class="mx-auto mt-6 max-w-xl text-[17px] leading-relaxed font-light">
+      Whether you're planning a renovation, reimagining your interiors, or exploring custom window treatments, we
+      welcome the opportunity to discuss your project.
     </p>
-  </section>
-
-  {
-    services.map((service, i) => (
-      <FeatureRow
-        id={service.id}
-        title={service.title}
-        text={service.summary}
-        href={link("/photos")}
-        cta="View Gallery"
-        photo={photos[i]}
-        reverse={i % 2 === 1}
-      >
-        <p class="mt-4 max-w-md text-sm leading-relaxed text-neutral-600">
-          Placeholder: describe what's included, typical timelines and examples of past projects.
-        </p>
-      </FeatureRow>
-    ))
-  }
-
-  <section class="px-6 pt-8 pb-24 text-center">
-    <a href={`mailto:${site.email}`} class="btn">Start a Project</a>
-  </section>
+    <a href={link('/contact')} class="pill pill-light mt-10">Inquire</a>
+  </PhotoSection>
 </BaseLayout>
+
+<style>
+  /* Smooth open/close in browsers that support it; others simply snap open. */
+  .service {
+    interpolate-size: allow-keywords;
+  }
+  .service::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition:
+      block-size 0.35s ease,
+      content-visibility 0.35s allow-discrete;
+  }
+  .service[open]::details-content {
+    block-size: auto;
+  }
+  .service summary::-webkit-details-marker {
+    display: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .service::details-content {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  // Opening /services#kitchen-bath-design opens that service.
+  function openFromHash() {
+    const el = location.hash && document.getElementById(location.hash.slice(1));
+    if (el instanceof HTMLDetailsElement) el.open = true;
+  }
+  openFromHash();
+  window.addEventListener('hashchange', openFromHash);
+</script>

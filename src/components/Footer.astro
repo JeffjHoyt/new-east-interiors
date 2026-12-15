@@ -1,20 +1,25 @@
 ---
-import { site } from '../data/site';
+import { site, mailto } from '../data/site';
 
+interface Props {
+  /** Leave out the phone, email and service area (the Contact page already shows them). */
+  hideContact?: boolean;
+}
+
+const { hideContact = false } = Astro.props;
 const year = new Date().getFullYear();
 ---
 
 <footer class="px-6 py-16 text-center">
   <p class="text-xl tracking-[0.2em] uppercase">{site.name}</p>
-  <div class="mt-6 space-y-1 text-sm">
-    <p>{site.owner}, Owner</p>
-    <p><a href={`mailto:${site.email}`} class="underline underline-offset-4 hover:opacity-60">{site.email}</a></p>
-    <p><a href={`tel:${site.phone.replace(/[^\d+]/g, '')}`} class="hover:opacity-60">{site.phone}</a></p>
-    <address class="pt-3 not-italic">
-      {site.address.street}<br />
-      {site.address.city}, {site.address.state} {site.address.zip}
-    </address>
-    <p class="pt-3">Serving {site.serviceArea}</p>
-  </div>
+  {
+    !hideContact && (
+      <div class="mt-6 space-y-1 text-sm">
+        <p><a href={mailto} class="underline underline-offset-4 hover:opacity-60">{site.email}</a></p>
+        <p><a href={`tel:${site.phone.replace(/[^\d+]/g, '')}`} class="hover:opacity-60">{site.phone}</a></p>
+        <p class="pt-3">Serving {site.serviceArea}</p>
+      </div>
+    )
+  }
   <p class="mt-10 text-xs text-neutral-500">© {year} {site.name}</p>
 </footer>

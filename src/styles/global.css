@@ -5,6 +5,11 @@
 @theme {
   --font-sans: 'Montserrat Variable', ui-sans-serif, system-ui, sans-serif;
   --font-serif: 'Cormorant Garamond', Georgia, ui-serif, serif;
+
+  /* Home page fonts (loaded only on the home page, see src/pages/index.astro) */
+  --font-raleway: 'Raleway Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-dm: 'DM Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --color-sage: #65734e;
 }
 
 @layer base {
@@ -23,8 +28,40 @@
     @apply text-2xl leading-snug font-normal tracking-[0.15em] uppercase md:text-3xl;
   }
 
+  /* Rounded outline button used on the home page. */
+  .pill {
+    @apply inline-block rounded-full border px-8 py-3 font-dm text-[11px] font-medium tracking-[0.2em] uppercase transition-colors;
+  }
+  .pill-light {
+    @apply border-white text-white hover:bg-white hover:text-black;
+  }
+  .pill-sage {
+    @apply border-sage text-sage hover:bg-sage hover:text-white;
+  }
+
   /* Solid black button with italic serif label. */
   .btn {
     @apply inline-block bg-black px-12 py-4 font-serif text-lg text-white italic transition-colors hover:bg-neutral-700;
+  }
+}
+
+/*
+ * Still-photo scrolling (home page photo sections with `fixedBackground`):
+ * the photo stays put while the section scrolls over it. The section clips a
+ * screen-sized fixed photo to its own edges.
+ *
+ * Desktop only: wide screens (1024px+) with a mouse or trackpad. Phones and
+ * tablets, including large iPads, have no hover-capable fine pointer, so they
+ * keep normal scrolling. Also off for visitors who ask for reduced motion.
+ */
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .fixed-bg {
+    clip-path: inset(0);
+  }
+  .fixed-bg .photo-bg {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100vh;
   }
 }
