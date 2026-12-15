@@ -1,5 +1,5 @@
 ---
-// Photos page: the list of projects, each linking to its own page.
+// Portfolio page: the list of projects, each linking to its own page.
 // Styled like studio818's portfolio, matching the home, About and Services pages.
 import '@fontsource-variable/raleway';
 import '@fontsource-variable/dm-sans';
@@ -13,7 +13,7 @@ import { photos } from '../data/photos';
 const heading = 'font-raleway font-medium leading-tight';
 ---
 
-<BaseLayout title="Our Work" description={`Selected residential interior design and renovation projects by ${site.name}.`} overlayHeader>
+<BaseLayout title="Portfolio" description={`Selected residential interior design and renovation projects by ${site.name}.`} overlayHeader>
   <!-- Opening photo -->
   <PhotoSection photo={photos[5]} align="center" height="min-h-[75vh]" overlay="bg-black/50" eager fixedBackground>
     <h1 class="font-raleway text-5xl font-normal md:text-7xl">Our Work</h1>
@@ -27,7 +27,7 @@ const heading = 'font-raleway font-medium leading-tight';
         projects.map((project, i) => (
           <article class="grid items-center gap-10 md:grid-cols-2 md:gap-20">
             <a
-              href={link(`/photos/${project.slug}`)}
+              href={link(`/portfolio/${project.slug}`)}
               class:list={['group block overflow-hidden shadow-2xl', i % 2 === 1 && 'md:order-2']}
               aria-label={`View ${project.title}`}
             >
@@ -49,7 +49,7 @@ const heading = 'font-raleway font-medium leading-tight';
               <div class="mt-6 space-y-5 text-[17px] leading-relaxed font-light">
                 {project.description.map((p) => <p>{p}</p>)}
               </div>
-              <a href={link(`/photos/${project.slug}`)} class="pill pill-sage mt-8">View Project</a>
+              <a href={link(`/portfolio/${project.slug}`)} class="pill pill-sage mt-8">View Project</a>
             </div>
           </article>
         ))

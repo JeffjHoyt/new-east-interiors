@@ -1,9 +1,9 @@
 # Project photos
 
-Each folder here is one project page (/photos/<folder-name>).
+Each folder here is one project page (/portfolio/<folder-name>).
 Drop that project's photos into its folder. They show in file-name order,
 so prefix them 01-, 02-, ... The first photo is the cover used on the
-Photos page and the home page.
+Portfolio page and the home page.
 
 The file name becomes the photo's description for screen readers:
 "03-kitchen-island-terrazzo.jpg" -> "Kitchen island terrazzo".

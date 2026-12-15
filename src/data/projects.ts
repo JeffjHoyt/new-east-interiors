@@ -1,7 +1,7 @@
 import type { ImageMetadata } from 'astro';
 import type { Photo } from './photos';
 
-// Each project gets its own page at /photos/<slug>.
+// Each project gets its own page at /portfolio/<slug>.
 // Its photos come from src/assets/projects/<slug>/ in file-name order;
 // the first one is the cover. See src/assets/projects/README.md.
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/projects/*/*.{jpg,jpeg,png,webp,avif}', {

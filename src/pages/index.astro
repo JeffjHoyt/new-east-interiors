@@ -113,7 +113,7 @@ const body = 'space-y-5 text-[17px] leading-relaxed font-light';
       <div class="mt-12 grid gap-6 md:grid-cols-3">
         {
           selectedWork.map((project) => (
-            <a href={link(`/photos/${project.slug}`)} class="group block">
+            <a href={link(`/portfolio/${project.slug}`)} class="group block">
               <div class="overflow-hidden">
                 <Photo
                   photo={project.photos[0]}
@@ -131,7 +131,7 @@ const body = 'space-y-5 text-[17px] leading-relaxed font-light';
           ))
         }
       </div>
-      <a href={link('/photos')} class="pill pill-sage mt-12">View Portfolio</a>
+      <a href={link('/portfolio')} class="pill pill-sage mt-12">View Portfolio</a>
     </div>
   </section>
 

@@ -1,5 +1,5 @@
 ---
-// One page per project (/photos/kalorama-loft, ...), laid out like
+// One page per project (/portfolio/kalorama-loft, ...), laid out like
 // studio818's project pages: big title and project details at the top,
 // then a photo grid. Clicking a photo opens it full screen.
 import '@fontsource-variable/raleway';
@@ -108,12 +108,12 @@ const details = [
   <!-- Next project -->
   <section class="border-t border-neutral-200 px-6 py-20 text-center font-dm md:px-12">
     <p class={label}>Next Project</p>
-    <a href={link(`/photos/${next.slug}`)} class="group mt-4 inline-block">
+    <a href={link(`/portfolio/${next.slug}`)} class="group mt-4 inline-block">
       <span class:list={[heading, 'text-3xl group-hover:opacity-60 md:text-4xl']}>{next.title}</span>
       <span class="mt-2 block text-[15px] font-light">{projectLine(next)}</span>
     </a>
     <div class="mt-10 flex flex-wrap justify-center gap-4">
-      <a href={link('/photos')} class="pill pill-sage">All Projects</a>
+      <a href={link('/portfolio')} class="pill pill-sage">All Projects</a>
       <a href={link('/contact')} class="pill pill-sage">Inquire</a>
     </div>
   </section>
