@@ -30,6 +30,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={site.name} />
+    <slot name="head" />
   </head>
   <body class="flex min-h-screen flex-col">
     <Header overlay={overlayHeader} />

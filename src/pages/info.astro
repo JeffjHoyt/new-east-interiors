@@ -1,0 +1,140 @@
+---
+// Info page (/info): plain questions and answers about the studio, written for
+// search engines and AI tools. Deliberately NOT linked from the menu or footer;
+// it's listed in sitemap.xml and llms.txt instead. Content: src/data/info.ts.
+import '@fontsource-variable/dm-sans';
+import '@fontsource-variable/raleway';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site, link } from '../data/site';
+import { services } from '../data/services';
+import { groups, allAnswers, infoUpdated } from '../data/info';
+
+const pageTitle = `${site.name} FAQ: Residential Interior Design & Renovations in Stuart, Florida`;
+const description = `Answers about ${site.name}, an independent interior design studio in Stuart, Florida: services, process, projects, founder ${site.founder.name}, and how to get in touch.`;
+const pageUrl = new URL('/info', site.url).href;
+const updated = new Date(`${infoUpdated}T12:00:00`).toLocaleDateString('en-US', {
+  month: 'long',
+  day: 'numeric',
+  year: 'numeric',
+});
+
+const plain = (a: (typeof allAnswers)[number]) => [...a.answer, ...(a.list ?? []).map((l) => `• ${l}`)].join('\n\n');
+
+// Structured data: tells search engines and AI tools who the business is
+// and gives them every question with its answer.
+const business = {
+  '@type': 'HomeAndConstructionBusiness',
+  '@id': `${site.url}/#business`,
+  name: site.name,
+  description: site.description,
+  url: site.url,
+  email: site.email,
+  telephone: '+1-302-650-3125',
+  areaServed: [
+    { '@type': 'City', name: 'Stuart', containedInPlace: { '@type': 'State', name: 'Florida' } },
+    { '@type': 'Place', name: "Florida's Treasure Coast" },
+  ],
+  founder: { '@type': 'Person', name: site.founder.name, jobTitle: site.founder.title },
+  knowsAbout: services.map((s) => s.title),
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Residential design services',
+    itemListElement: services.map((s) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: s.title, description: s.summary },
+    })),
+  },
+};
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    business,
+    {
+      '@type': 'FAQPage',
+      '@id': `${pageUrl}#faq`,
+      url: pageUrl,
+      name: pageTitle,
+      description,
+      dateModified: infoUpdated,
+      about: { '@id': `${site.url}/#business` },
+      mainEntity: allAnswers.map((a) => ({
+        '@type': 'Question',
+        name: a.question,
+        url: `${pageUrl}#${a.id}`,
+        acceptedAnswer: { '@type': 'Answer', text: plain(a) },
+      })),
+    },
+  ],
+};
+---
+
+<BaseLayout title="FAQ" description={description}>
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
+  <link rel="alternate" type="text/plain" title="llms.txt" href={link('/llms.txt')} slot="head" />
+
+  <article class="px-6 pt-16 pb-24 font-dm md:px-12">
+    <div class="mx-auto max-w-3xl">
+      <header>
+        <h1 class="font-raleway text-3xl leading-tight font-medium md:text-4xl">{pageTitle}</h1>
+        <p class="mt-6 text-[17px] leading-relaxed font-light">{site.description}</p>
+        <p class="mt-4 text-sm text-neutral-500">Last updated <time datetime={infoUpdated}>{updated}</time></p>
+      </header>
+
+      <!-- Table of contents -->
+      <nav class="mt-12 border-y border-neutral-200 py-8" aria-label="Questions">
+        <ul class="grid gap-x-10 gap-y-6 sm:grid-cols-2">
+          {
+            groups.map((g) => (
+              <li>
+                <a href={`#${g.id}`} class="text-xs font-bold tracking-[0.15em] uppercase hover:opacity-60">
+                  {g.title}
+                </a>
+                <ul class="mt-2 space-y-1 text-[15px] font-light">
+                  {g.answers.map((a) => (
+                    <li>
+                      <a href={`#${a.id}`} class="hover:underline">
+                        {a.question}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+
+      {
+        groups.map((g) => (
+          <section id={g.id} class="mt-16 scroll-mt-28">
+            <h2 class="font-raleway text-2xl font-medium">{g.title}</h2>
+            {g.answers.map((a) => (
+              <section id={a.id} class="mt-10 scroll-mt-28">
+                <h3 class="text-lg font-semibold">{a.question}</h3>
+                <div class="mt-3 space-y-4 text-[17px] leading-relaxed font-light">
+                  {a.answer.map((p) => (
+                    <p>{p}</p>
+                  ))}
+                </div>
+                {a.list && (
+                  <ul class="mt-4 list-disc space-y-1 pl-5 text-[16px] font-light">
+                    {a.list.map((l) => (
+                      <li>{l}</li>
+                    ))}
+                  </ul>
+                )}
+                {a.more && (
+                  <p class="mt-4 text-sm">
+                    <a href={link(a.more.path)} class="underline underline-offset-4 hover:opacity-60">
+                      More: {a.more.label}
+                    </a>
+                  </p>
+                )}
+              </section>
+            ))}
+          </section>
+        ))
+      }
+    </div>
+  </article>
+</BaseLayout>

@@ -1,12 +1,14 @@
 // Company details used across the site. Replace the placeholders with real values.
 export const site = {
   name: 'New East Interiors',
-  tagline: 'Thoughtful home remodeling, done right.',
+  tagline: 'Residential Interior Design & Renovations in Stuart, FL',
   description:
-    'New East Interiors remodels kitchens, bathrooms, basements and whole homes with careful craftsmanship and clear communication.',
+    'New East Interiors is an independent interior design studio in Stuart, Florida, specializing in residential interiors, kitchen and bath design, custom window treatments, and residential renovations.',
   phone: '(302) 650-3125',
   email: 'contact@neweastinteriors.com',
   serviceArea: 'Stuart, FL and surrounding areas',
+  url: 'https://www.neweastinteriors.com',
+  founder: { name: 'Louisa Holden', title: 'Founder & Principal Designer' },
 };
 
 export const nav = [

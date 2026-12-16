@@ -8,6 +8,9 @@ import Photo from '../components/Photo.astro';
 import PhotoSection from '../components/home/PhotoSection.astro';
 import { site, link } from '../data/site';
 import { photos } from '../data/photos';
+import louisaPhoto from '../assets/people/louisa-holden.jpg';
+
+const founderPhoto = { src: louisaPhoto, alt: 'Louisa Holden, Founder & Principal Designer of New East Interiors' };
 
 const steps = [
   ['Discovery', "We establish the project's objectives, aesthetic direction, functional requirements, budget, and scope of work."],
@@ -94,8 +97,8 @@ const body = 'space-y-5 text-[17px] leading-relaxed font-light';
         </div>
       </div>
       <Photo
-        photo={photos[8]}
-        aspect="aspect-[3/4]"
+        photo={founderPhoto}
+        aspect="aspect-[3/4] object-top"
         class="shadow-2xl md:sticky md:top-32 md:col-span-2"
         sizes="(min-width: 768px) 40vw, 100vw"
       />
