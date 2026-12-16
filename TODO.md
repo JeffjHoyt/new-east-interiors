@@ -6,10 +6,11 @@ This file is not part of the website; visitors never see it.
 ## Open
 
 - [ ] Replace the placeholder stock photos in the three project folders (`src/assets/projects/`) with real project photos. These are live on the site now.
+- [ ] Add the Selected Work section back to the home page once the real project photos are in (removed 2026-12-16; the original is in git commit 71203b7, `src/pages/index.astro`, section "4. Selected Work").
 - [ ] Replace the other placeholder stock photos (`src/assets/photos/`) used on the Home, About, Services and Portfolio pages.
 - [ ] Confirm contact@neweastinteriors.com receives email (the site's email links all go there).
 - [ ] Improve SEO visibility
-  - [x] Make an info page to increase AI search relevance (built locally 2026-12-15 at /info, with llms.txt, sitemap.xml and robots.txt; not live until pushed)
+  - [x] Make an info page to increase AI search relevance (live 2026-12-15 at /info, with llms.txt, sitemap.xml and robots.txt)
   - [ ] After it's live: submit the sitemap in Google Search Console
   - [ ] Set up a Google Business Profile
 

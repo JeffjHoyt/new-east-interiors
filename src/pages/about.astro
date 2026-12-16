@@ -8,8 +8,11 @@ import Photo from '../components/Photo.astro';
 import PhotoSection from '../components/home/PhotoSection.astro';
 import { site, link } from '../data/site';
 import { photos } from '../data/photos';
+import { ids, breadcrumbs } from '../lib/schema';
 import louisaPhoto from '../assets/people/louisa-holden.jpg';
+import studioKitchen from '../assets/about/studio-white-kitchen-arched-window.webp';
 
+const studioPhoto = { src: studioKitchen, alt: 'White kitchen with a long island beneath an arched window' };
 const founderPhoto = { src: louisaPhoto, alt: 'Louisa Holden, Founder & Principal Designer of New East Interiors' };
 
 const steps = [
@@ -34,20 +37,29 @@ const body = 'space-y-5 text-[17px] leading-relaxed font-light';
 ---
 
 <BaseLayout
-  title="About"
-  description={`${site.name} is an independent interior design studio based in Stuart, Florida.`}
-  overlayHeader
+  title="About Louisa Holden, Interior Designer in Stuart, FL"
+  description={`Meet ${site.founder.name}, NYSID-trained founder and principal designer of ${site.name}, an independent residential interior design studio in Stuart, Florida.`}
+  image={photos[3]?.src}
+  jsonLd={[
+    {
+      '@type': 'AboutPage',
+      '@id': `${site.url}/about/#page`,
+      url: `${site.url}/about/`,
+      name: `About ${site.name}`,
+      about: { '@id': ids.business },
+      mainEntity: { '@id': ids.founder },
+      isPartOf: { '@id': ids.website },
+    },
+    breadcrumbs([['About', '/about/']]),
+  ]}
 >
-  <!-- Opening photo -->
-  <PhotoSection photo={photos[3]} align="center" height="min-h-[75vh]" overlay="bg-black/50" eager fixedBackground>
-    <h1 class="font-raleway text-5xl font-normal md:text-7xl">About</h1>
-    <p class="mt-4 font-raleway text-xl font-light md:text-2xl"><span class="block md:inline">Interior Design Studio</span><span class="hidden md:inline">&nbsp;&nbsp;|&nbsp;&nbsp;</span><span class="block md:inline">Stuart, Florida</span></p>
-  </PhotoSection>
+  <h1 class="sr-only">About</h1>
+
 
   <!-- The studio: framed photo left, text right -->
-  <section class="px-6 py-24 font-dm md:px-12">
+  <section class="px-6 pt-12 pb-24 font-dm md:px-12 md:pt-16">
     <div class="mx-auto grid max-w-6xl items-center gap-14 md:grid-cols-2 md:gap-20">
-      <Photo photo={photos[1]} aspect="aspect-[4/5]" class="shadow-2xl" sizes="(min-width: 768px) 50vw, 100vw" />
+      <Photo photo={studioPhoto} aspect="aspect-[4/5]" class="shadow-2xl" sizes="(min-width: 768px) 50vw, 100vw" />
       <div>
         <p class:list={[eyebrow, 'text-sage']}>The Studio</p>
         <h2 class:list={[heading, 'mt-4 text-3xl md:text-4xl']}>Residential Interior Design &amp; Renovations</h2>

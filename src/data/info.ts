@@ -47,9 +47,9 @@ export const groups: Group[] = [
       },
       {
         id: 'where-is-new-east-interiors-located',
-        question: `Where is ${site.name} located, and what areas does it serve?`,
+        question: `Where is ${site.name} located?`,
         answer: [
-          `${site.name} is based in Stuart, Florida, and serves ${site.serviceArea.replace('Stuart, FL and', 'Stuart and the')} on Florida's Treasure Coast.`,
+          `${site.name} is based in South Florida, in Stuart, Florida.`,
           'Its portfolio also includes work outside Florida, such as the Kalorama Loft in Washington, D.C.',
         ],
       },

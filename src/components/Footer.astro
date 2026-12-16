@@ -17,7 +17,7 @@ const year = new Date().getFullYear();
       <div class="mt-6 space-y-1 text-sm">
         <p><a href={mailto} class="underline underline-offset-4 hover:opacity-60">{site.email}</a></p>
         <p><a href={`tel:${site.phone.replace(/[^\d+]/g, '')}`} class="hover:opacity-60">{site.phone}</a></p>
-        <p class="pt-3">Serving {site.serviceArea}</p>
+        <p class="pt-3">{site.location}</p>
       </div>
     )
   }

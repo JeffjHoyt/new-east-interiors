@@ -6,7 +6,7 @@ export const site = {
     'New East Interiors is an independent interior design studio in Stuart, Florida, specializing in residential interiors, kitchen and bath design, custom window treatments, and residential renovations.',
   phone: '(302) 650-3125',
   email: 'contact@neweastinteriors.com',
-  serviceArea: 'Stuart, FL and surrounding areas',
+  location: 'Based in South Florida',
   url: 'https://www.neweastinteriors.com',
   founder: { name: 'Louisa Holden', title: 'Founder & Principal Designer' },
 };

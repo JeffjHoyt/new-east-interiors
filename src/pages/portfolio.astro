@@ -4,6 +4,7 @@
 import '@fontsource-variable/raleway';
 import '@fontsource-variable/dm-sans';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { ids, breadcrumbs } from '../lib/schema';
 import Photo from '../components/Photo.astro';
 import PhotoSection from '../components/home/PhotoSection.astro';
 import { site, link } from '../data/site';
@@ -13,15 +14,27 @@ import { photos } from '../data/photos';
 const heading = 'font-raleway font-medium leading-tight';
 ---
 
-<BaseLayout title="Portfolio" description={`Selected residential interior design and renovation projects by ${site.name}.`} overlayHeader>
-  <!-- Opening photo -->
-  <PhotoSection photo={photos[5]} align="center" height="min-h-[75vh]" overlay="bg-black/50" eager fixedBackground>
-    <h1 class="font-raleway text-5xl font-normal md:text-7xl">Our Work</h1>
-    <p class="mt-4 font-raleway text-xl font-light md:text-2xl">Selected Projects</p>
-  </PhotoSection>
+<BaseLayout
+  title="Portfolio: Interior Design & Renovation Projects"
+  description={`Residential interior design and renovation projects by ${site.name}, including ${projects.map((p) => `${p.title} (${p.location})`).join(', ')}.`}
+  jsonLd={[
+    {
+      '@type': 'CollectionPage',
+      '@id': `${site.url}/portfolio/#page`,
+      url: `${site.url}/portfolio/`,
+      name: `${site.name} Portfolio`,
+      isPartOf: { '@id': ids.website },
+      about: { '@id': ids.business },
+      hasPart: projects.map((p) => ({ '@id': `${site.url}/portfolio/${p.slug}/#project` })),
+    },
+    breadcrumbs([['Portfolio', '/portfolio/']]),
+  ]}
+>
+  <h1 class="sr-only">Our Work</h1>
+
 
   <!-- Projects: framed photo and text, alternating sides -->
-  <section class="px-6 py-24 font-dm md:px-12">
+  <section class="px-6 pt-12 pb-24 font-dm md:px-12 md:pt-16">
     <div class="mx-auto max-w-6xl space-y-24 md:space-y-32">
       {
         projects.map((project, i) => (

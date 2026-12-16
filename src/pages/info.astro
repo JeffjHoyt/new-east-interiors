@@ -6,12 +6,12 @@ import '@fontsource-variable/dm-sans';
 import '@fontsource-variable/raleway';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { site, link } from '../data/site';
-import { services } from '../data/services';
+import { ids, breadcrumbs } from '../lib/schema';
 import { groups, allAnswers, infoUpdated } from '../data/info';
 
 const pageTitle = `${site.name} FAQ: Residential Interior Design & Renovations in Stuart, Florida`;
 const description = `Answers about ${site.name}, an independent interior design studio in Stuart, Florida: services, process, projects, founder ${site.founder.name}, and how to get in touch.`;
-const pageUrl = new URL('/info', site.url).href;
+const pageUrl = new URL('/info/', site.url).href;
 const updated = new Date(`${infoUpdated}T12:00:00`).toLocaleDateString('en-US', {
   month: 'long',
   day: 'numeric',
@@ -20,57 +20,27 @@ const updated = new Date(`${infoUpdated}T12:00:00`).toLocaleDateString('en-US', 
 
 const plain = (a: (typeof allAnswers)[number]) => [...a.answer, ...(a.list ?? []).map((l) => `• ${l}`)].join('\n\n');
 
-// Structured data: tells search engines and AI tools who the business is
-// and gives them every question with its answer.
-const business = {
-  '@type': 'HomeAndConstructionBusiness',
-  '@id': `${site.url}/#business`,
-  name: site.name,
-  description: site.description,
-  url: site.url,
-  email: site.email,
-  telephone: '+1-302-650-3125',
-  areaServed: [
-    { '@type': 'City', name: 'Stuart', containedInPlace: { '@type': 'State', name: 'Florida' } },
-    { '@type': 'Place', name: "Florida's Treasure Coast" },
-  ],
-  founder: { '@type': 'Person', name: site.founder.name, jobTitle: site.founder.title },
-  knowsAbout: services.map((s) => s.title),
-  hasOfferCatalog: {
-    '@type': 'OfferCatalog',
-    name: 'Residential design services',
-    itemListElement: services.map((s) => ({
-      '@type': 'Offer',
-      itemOffered: { '@type': 'Service', name: s.title, description: s.summary },
-    })),
-  },
-};
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    business,
-    {
-      '@type': 'FAQPage',
-      '@id': `${pageUrl}#faq`,
-      url: pageUrl,
-      name: pageTitle,
-      description,
-      dateModified: infoUpdated,
-      about: { '@id': `${site.url}/#business` },
-      mainEntity: allAnswers.map((a) => ({
-        '@type': 'Question',
-        name: a.question,
-        url: `${pageUrl}#${a.id}`,
-        acceptedAnswer: { '@type': 'Answer', text: plain(a) },
-      })),
-    },
-  ],
+// Structured data: every question with its answer. The business itself is
+// described site-wide by BaseLayout (src/lib/schema.ts).
+const faq = {
+  '@type': 'FAQPage',
+  '@id': `${pageUrl}#faq`,
+  url: pageUrl,
+  name: pageTitle,
+  description,
+  dateModified: infoUpdated,
+  isPartOf: { '@id': ids.website },
+  about: { '@id': ids.business },
+  mainEntity: allAnswers.map((a) => ({
+    '@type': 'Question',
+    name: a.question,
+    url: `${pageUrl}#${a.id}`,
+    acceptedAnswer: { '@type': 'Answer', text: plain(a) },
+  })),
 };
 ---
 
-<BaseLayout title="FAQ" description={description}>
-  <script type="application/ld+json" slot="head" set:html={JSON.stringify(jsonLd)} />
-  <link rel="alternate" type="text/plain" title="llms.txt" href={link('/llms.txt')} slot="head" />
+<BaseLayout title="FAQ: Interior Designer in Stuart, FL" description={description} jsonLd={[faq, breadcrumbs([['FAQ', '/info/']])]}>
 
   <article class="px-6 pt-16 pb-24 font-dm md:px-12">
     <div class="mx-auto max-w-3xl">

@@ -8,7 +8,6 @@ import Photo from '../components/Photo.astro';
 import PhotoSection from '../components/home/PhotoSection.astro';
 import { site, link } from '../data/site';
 import { photos } from '../data/photos';
-import { projects } from '../data/projects';
 
 // The four core services shown on the home page (24×24 line icons, stroke = currentColor).
 const coreServices = [
@@ -29,9 +28,6 @@ const coreServices = [
     icon: 'M3 4h18M5 4v16h14V4M5 4c0 6 3 8 5 9M19 4c0 6-3 8-5 9M3 20h18',
   },
 ];
-
-// Featured projects come from src/data/projects.ts (cover = first photo in each project folder).
-const selectedWork = projects.slice(0, 3);
 
 const heading = 'font-raleway font-medium leading-tight';
 const body = 'space-y-5 text-[17px] leading-relaxed font-light';
@@ -106,36 +102,7 @@ const body = 'space-y-5 text-[17px] leading-relaxed font-light';
     <a href={link('/services')} class="pill pill-light mt-12">View Services</a>
   </PhotoSection>
 
-  <!-- 4. Selected Work -->
-  <section class="px-6 py-24 font-dm md:px-12">
-    <div class="mx-auto max-w-7xl text-center">
-      <h2 class:list={[heading, 'text-3xl md:text-4xl']}>Selected Work</h2>
-      <div class="mt-12 grid gap-6 md:grid-cols-3">
-        {
-          selectedWork.map((project) => (
-            <a href={link(`/portfolio/${project.slug}`)} class="group block">
-              <div class="overflow-hidden">
-                <Photo
-                  photo={project.photos[0]}
-                  aspect="aspect-[4/5]"
-                  sizes="(min-width: 768px) 33vw, 100vw"
-                  class="transition duration-500 group-hover:scale-105"
-                />
-              </div>
-              <p class="mt-5 font-raleway text-xl font-medium">{project.title}</p>
-              <p class="mt-1 text-sm font-light">
-                {project.location} | {project.service}
-                {project.status && ` — ${project.status}`}
-              </p>
-            </a>
-          ))
-        }
-      </div>
-      <a href={link('/portfolio')} class="pill pill-sage mt-12">View Portfolio</a>
-    </div>
-  </section>
-
-  <!-- 5. Contact -->
+  <!-- 4. Contact -->
   <PhotoSection photo={photos[9]} align="center" height="min-h-[70vh]" overlay="bg-black/55" fixedBackground>
     <h2 class:list={[heading, 'text-3xl md:text-4xl']}>Contact</h2>
     <p class="mx-auto mt-8 max-w-2xl text-[17px] leading-relaxed font-light md:text-lg">

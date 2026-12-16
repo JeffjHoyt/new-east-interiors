@@ -8,7 +8,8 @@ const files = import.meta.glob<{ default: ImageMetadata }>('../assets/projects/*
   eager: true,
 });
 
-function photosFor(slug: string): Photo[] {
+/** Alt text names the room and the project, e.g. "Kitchen and dining area, Edgewood Residence, Stuart, Florida". */
+function photosFor({ slug, title, location }: Pick<Project, 'slug' | 'title' | 'location'>): Photo[] {
   return Object.entries(files)
     .filter(([path]) => path.split('/').at(-2) === slug)
     .sort(([a], [b]) => a.localeCompare(b))
@@ -20,7 +21,7 @@ function photosFor(slug: string): Photo[] {
         .replace(/\.[^.]+$/, '')
         .replace(/^\d+[-_]/, '')
         .replace(/[-_]+/g, ' ');
-      return { src: mod.default, alt: name.charAt(0).toUpperCase() + name.slice(1) };
+      return { src: mod.default, alt: `${name.charAt(0).toUpperCase() + name.slice(1)}, ${title}, ${location}` };
     });
 }
 
@@ -66,7 +67,7 @@ const list: Omit<Project, 'photos'>[] = [
   },
 ];
 
-export const projects: Project[] = list.map((p) => ({ ...p, photos: photosFor(p.slug) }));
+export const projects: Project[] = list.map((p) => ({ ...p, photos: photosFor(p) }));
 
 /** "Stuart, Florida | Residential Renovation — In Progress" */
 export function projectLine(p: Project): string {

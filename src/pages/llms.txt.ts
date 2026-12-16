@@ -10,7 +10,7 @@ export function GET() {
     '',
     `> ${site.description}`,
     '',
-    `${site.name} is based in Stuart, Florida, and serves ${site.serviceArea.replace('Stuart, FL and', 'Stuart and the')}. Founder and principal designer: ${site.founder.name}. Phone: ${site.phone}. Email: ${site.email}. Website: ${site.url}`,
+    `${site.name} is based in South Florida, in Stuart, Florida. Founder and principal designer: ${site.founder.name}. Phone: ${site.phone}. Email: ${site.email}. Website: ${site.url}`,
     '',
     `Full text of every answer: ${abs('/llms-full.txt')}. Last updated: ${infoUpdated}.`,
     '',

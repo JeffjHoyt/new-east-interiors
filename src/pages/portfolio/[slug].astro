@@ -7,9 +7,9 @@ import '@fontsource-variable/dm-sans';
 import { getImage } from 'astro:assets';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Photo from '../../components/Photo.astro';
-import PhotoSection from '../../components/home/PhotoSection.astro';
 import { site, link } from '../../data/site';
 import { projects, projectLine, type Project } from '../../data/projects';
+import { ids, breadcrumbs } from '../../lib/schema';
 
 export function getStaticPaths() {
   return projects.map((project, i) => ({
@@ -19,10 +19,12 @@ export function getStaticPaths() {
 }
 
 const { project, next } = Astro.props as { project: Project; next: Project };
-const [cover, ...rest] = project.photos;
+const [cover] = project.photos;
 
 // Large versions for the full-screen viewer.
 const large = await Promise.all(project.photos.map((p) => getImage({ src: p.src, width: 2000, format: 'webp' })));
+
+const pageUrl = new URL(`/portfolio/${project.slug}/`, site.url).href;
 
 const heading = 'font-raleway font-medium leading-tight';
 const label = 'font-dm text-xs font-bold tracking-[0.15em] uppercase';
@@ -33,19 +35,35 @@ const details = [
 ];
 ---
 
-<BaseLayout title={project.title} description={`${project.title}: ${projectLine(project)}. ${site.name}.`} overlayHeader>
-  <!-- Cover photo -->
-  <PhotoSection photo={cover} align="center" height="min-h-[80vh]" overlay="bg-black/40" eager fixedBackground>
-    <p class="font-dm text-sm font-bold tracking-[0.2em] uppercase">Our Work</p>
-    <h1 class="mt-4 font-raleway text-5xl font-normal md:text-7xl">{project.title}</h1>
-    <p class="mt-4 font-raleway text-lg font-light md:text-2xl">{projectLine(project)}</p>
-  </PhotoSection>
-
+<BaseLayout
+  title={`${project.title}, ${project.location} | ${project.service}`}
+  description={`${project.title}: ${/^[aeiou]/i.test(project.service) ? 'an' : 'a'} ${project.service.toLowerCase()} project in ${project.location} by ${site.name}${project.status ? ' (in progress)' : ''}. ${project.description[0].split('. ')[0]}.`}
+  image={cover?.src}
+  imageAlt={cover?.alt}
+  jsonLd={[
+    {
+      '@type': 'CreativeWork',
+      '@id': `${pageUrl}#project`,
+      url: pageUrl,
+      name: project.title,
+      description: project.description.join(' '),
+      genre: project.service,
+      creativeWorkStatus: project.status ?? 'Completed',
+      locationCreated: { '@type': 'Place', name: project.location },
+      creator: { '@id': ids.business },
+      author: { '@id': ids.founder },
+      isPartOf: { '@id': `${site.url}/portfolio/#page` },
+      image: large.map((img) => new URL(img.src, site.url).href),
+    },
+    breadcrumbs([['Portfolio', '/portfolio/'], [project.title, `/portfolio/${project.slug}/`]]),
+  ]}
+>
   <!-- Title, details and description -->
-  <section class="px-6 py-20 font-dm md:px-12 md:py-24">
+  <section class="px-6 pt-16 pb-16 font-dm md:px-12 md:pt-20 md:pb-20">
     <div class="mx-auto grid max-w-6xl gap-12 md:grid-cols-5 md:gap-20">
       <div class="md:col-span-2">
-        <h2 class:list={[heading, 'text-4xl md:text-5xl']}>{project.title}</h2>
+        <p class="font-dm text-sm font-bold tracking-[0.2em] text-sage uppercase">Our Work</p>
+        <h1 class:list={[heading, 'mt-3 text-4xl md:text-5xl']}>{project.title}</h1>
         <dl class="mt-10 border-t border-neutral-300">
           {
             details.map(([term, value]) => (
@@ -67,14 +85,14 @@ const details = [
 
   <!-- Photo grid -->
   {
-    rest.length > 0 && (
+    project.photos.length > 0 && (
       <section class="px-6 pb-24 md:px-12">
         <div class="mx-auto max-w-7xl columns-1 gap-4 sm:columns-2 lg:columns-3 [&>*]:mb-4">
-          {rest.map((photo, i) => (
+          {project.photos.map((photo, i) => (
             <button
               type="button"
               class="group block w-full cursor-zoom-in overflow-hidden break-inside-avoid"
-              data-open={i + 1}
+              data-open={i}
               aria-label={`View larger: ${photo.alt}`}
             >
               <Photo

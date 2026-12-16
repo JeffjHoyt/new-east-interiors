@@ -5,6 +5,7 @@
 import '@fontsource-variable/raleway';
 import '@fontsource-variable/dm-sans';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { breadcrumbs } from '../lib/schema';
 import Photo from '../components/Photo.astro';
 import PhotoSection from '../components/home/PhotoSection.astro';
 import { site, link } from '../data/site';
@@ -18,18 +19,15 @@ const body = 'space-y-5 text-[17px] leading-relaxed font-light';
 ---
 
 <BaseLayout
-  title="Services"
-  description={`Interior design, residential renovations, kitchen and bath design, and custom window treatments from ${site.name}.`}
-  overlayHeader
+  title="Interior Design & Renovation Services in Stuart, FL"
+  description={`Residential interior design, home renovations, kitchen and bath design, and custom window treatments from ${site.name}, an independent design studio based in Stuart, Florida.`}
+  jsonLd={[breadcrumbs([['Services', '/services/']])]}
 >
-  <!-- Opening photo -->
-  <PhotoSection photo={photos[2]} align="center" height="min-h-[75vh]" overlay="bg-black/50" eager fixedBackground>
-    <h1 class="font-raleway text-5xl font-normal md:text-7xl">Services</h1>
-    <p class="mt-4 font-raleway text-xl font-light md:text-2xl">Residential Interior Design &amp; Renovations</p>
-  </PhotoSection>
+  <h1 class="sr-only">Services</h1>
+
 
   <!-- Intro: text left, framed photo right -->
-  <section class="px-6 py-24 font-dm md:px-12">
+  <section class="px-6 pt-12 pb-24 font-dm md:px-12 md:pt-16">
     <div class="mx-auto grid max-w-6xl items-center gap-14 md:grid-cols-2 md:gap-20">
       <div>
         <p class:list={[eyebrow, 'text-sage']}>What We Offer</p>

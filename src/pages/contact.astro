@@ -1,11 +1,27 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { ids, breadcrumbs } from '../lib/schema';
 import { site, mailto } from '../data/site';
 
 const tel = `tel:${site.phone.replace(/[^\d+]/g, '')}`;
 ---
 
-<BaseLayout title="Contact Us" hideFooterContact description={`Contact ${site.name}, serving ${site.serviceArea}, about your project.`}>
+<BaseLayout
+  title="Contact an Interior Designer in Stuart, FL"
+  hideFooterContact
+  description={`Contact ${site.name} about your interior design or renovation project. Call ${site.phone} or email ${site.email}. ${site.location}.`}
+  jsonLd={[
+    {
+      '@type': 'ContactPage',
+      '@id': `${site.url}/contact/#page`,
+      url: `${site.url}/contact/`,
+      name: `Contact ${site.name}`,
+      about: { '@id': ids.business },
+      isPartOf: { '@id': ids.website },
+    },
+    breadcrumbs([['Contact', '/contact/']]),
+  ]}
+>
   <section class="px-6 pt-16 pb-12 text-center md:px-10">
     <h1 class="heading-wide">Contact Us</h1>
     <p class="mx-auto mt-6 max-w-xl text-sm leading-relaxed">
@@ -28,8 +44,8 @@ const tel = `tel:${site.phone.replace(/[^\d+]/g, '')}`;
       </div>
 
       <div>
-        <h2 class="text-xs font-semibold tracking-[0.15em] uppercase">Service Area</h2>
-        <p class="mt-2 text-lg">Serving {site.serviceArea}</p>
+        <h2 class="text-xs font-semibold tracking-[0.15em] uppercase">Location</h2>
+        <p class="mt-2 text-lg">{site.location}</p>
       </div>
     </div>
 
